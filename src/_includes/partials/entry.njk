@@ -1,4 +1,4 @@
-<article class="entry archive-entry">
+<article class="{% if entryCard %}paper-card{% else %}entry archive-entry{% endif %}">
   <div class="meta"><time datetime="{{ entry.date | isoDate }}">{{ entry.date | readableDate }}</time>{% if entry.data.category %}<span>{{ entry.data.category }}</span>{% endif %}</div>
   <h3><a href="{{ entry.url }}">{{ entry.data.title }}</a></h3>
   <p>{{ entry.data.description }}</p>

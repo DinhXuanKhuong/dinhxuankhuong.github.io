@@ -282,6 +282,14 @@ figcaption {
   margin-bottom:7px;
 }
 
+.paper-card .meta {
+  margin-bottom:7px;
+}
+
+.paper-card:last-child {
+  margin-bottom:0;
+}
+
 .text-link {
   display:inline-block;
   font:500 15px/1.7 var(--body);

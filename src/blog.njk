@@ -12,6 +12,7 @@ description: "Learning notes, project write-ups, and personal reflections by Din
 <section class="split-section">
   <div><p class="eyebrow">The archive</p><h2>Writing</h2><p class="section-note">Notes, experiments, and reflections collected along the way.</p></div>
   <div class="section-body">
+    {% set entryCard = true %}
     {% for entry in collections.posts %}
       {% include "partials/entry.njk" %}
     {% else %}

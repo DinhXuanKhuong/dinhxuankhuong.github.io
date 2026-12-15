@@ -12,6 +12,7 @@ description: "Poetry by Dinh Xuan Khuong (Joey). A space for love poems and pers
 <section class="split-section">
   <div><p class="eyebrow">The collection</p><h2>Poetry &amp; reflections</h2><p class="section-note">{{ collections.poems | length }} {% if collections.poems | length == 1 %}poem{% else %}poems{% endif %} in this collection.</p></div>
   <div class="section-body">
+    {% set entryCard = true %}
     {% set entryLabel = "Read the poem →" %}
     {% for entry in collections.poems %}
       {% include "partials/entry.njk" %}
