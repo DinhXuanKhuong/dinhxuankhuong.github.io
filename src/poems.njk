@@ -5,19 +5,20 @@ navKey: poems
 permalink: /poems.html
 description: "Poetry by Dinh Xuan Khuong (Joey). A space for love poems and personal reflections."
 ---
-<div class="page-intro">
-  <p class="eyebrow">Beyond the research</p><h1>Poems</h1>
-  <p class="lead">A place for my poems <3</p>
-</div>
-<section class="split-section">
-  <div><p class="eyebrow">The collection</p><h2>Poetry &amp; reflections</h2><p class="section-note">{{ collections.poems | length }} {% if collections.poems | length == 1 %}poem{% else %}poems{% endif %} in this collection.</p></div>
-  <div class="section-body">
-    {% set entryCard = true %}
-    {% set entryLabel = "Read the poem →" %}
-    {% for entry in collections.poems %}
+<header class="page-intro">
+  <h1>Poems</h1>
+  <p class="lead">Love poems and personal reflections.</p>
+  <p class="section-note">{{ collections.poems | length }} {% if collections.poems | length == 1 %}poem{% else %}poems{% endif %} in this collection.</p>
+</header>
+<div class="archive-list">
+  {% for group in collections.poems | poemsByYear %}
+  <section class="archive-year" aria-labelledby="poems-{{ group[0] }}">
+    <h2 id="poems-{{ group[0] }}">{{ group[0] }}</h2>
+    {% for entry in group[1] %}
       {% include "partials/entry.njk" %}
-    {% else %}
-    <div class="empty-state"><h3>Poems to come.</h3><p>I enjoy writing poetry, especially love poems. I’ll share them here soon.</p></div>
     {% endfor %}
-  </div>
-</section>
+  </section>
+  {% else %}
+  <p class="empty-state">New poems will appear here.</p>
+  {% endfor %}
+</div>

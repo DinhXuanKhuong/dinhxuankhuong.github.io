@@ -13,7 +13,7 @@ layout: layouts/base.njk
     {% if summary.total %}<progress value="{{ summary.earned }}" max="{{ summary.total }}" aria-label="Life goals progress">{{ summary.percent }}%</progress>{% endif %}
     <p class="goal-progress-detail">{{ summary.complete }} completed · {{ summary.inProgress }} in progress</p>
   </section>
-  <p class="goal-legend" style="display: flex; justify-content: center; gap: 16px;">
+  <p class="goal-legend">
     <span>✓ Completed</span>
     <span>~ In progress</span>
     <span>✗ Not yet</span>

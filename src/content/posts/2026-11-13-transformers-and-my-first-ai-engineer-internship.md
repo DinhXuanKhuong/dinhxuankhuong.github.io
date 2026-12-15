@@ -115,11 +115,10 @@ The original [Transformer paper](https://arxiv.org/pdf/1706.03762) describes an 
 
 A compact view is:
 
-```text
-Source tokens → embeddings + positions → encoder stack → source representations
-                                                             ↓
-Target prefix → embeddings + positions → decoder stack → vocabulary logits
-```
+<ol class="reading-flow">
+  <li><strong>Encoder:</strong> embed source tokens, add positions, then build source representations.</li>
+  <li><strong>Decoder:</strong> embed the target prefix, add positions, then use the source representations to predict vocabulary logits.</li>
+</ol>
 
 One encoder layer contains self-attention and a feed-forward network. One decoder layer contains causal self-attention, cross-attention, and a feed-forward network. Both use residual connections and normalization.
 
@@ -440,12 +439,11 @@ There are two useful phases:
 1. **Prefill:** process the prompt and populate each layer’s cache.
 2. **Decode:** process the next input token, append its new keys and values, and use its query to attend to cached and current positions.
 
-```text
-Old cache:   K₁ … Kₜ₋₁     V₁ … Vₜ₋₁
-New token:       Kₜ             Vₜ       plus query Qₜ
-Append:      K₁ … Kₜ       V₁ … Vₜ
-Attend:      Qₜ against all available keys → mix their values
-```
+<ol class="reading-flow">
+  <li><strong>Reuse:</strong> keep the keys and values for all previous positions.</li>
+  <li><strong>Append:</strong> project the new token into a query, key, and value. Add its key and value to the cache.</li>
+  <li><strong>Attend:</strong> compare the new query against all available keys, then mix their corresponding values.</li>
+</ol>
 
 Past queries are not needed to compute the current token’s attention output. Each layer has its own cache. In an encoder–decoder model, projected source keys and values for cross-attention can also be reused while the source stays fixed.
 

@@ -46,6 +46,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("buildYear", () => new Date().getFullYear());
   eleventyConfig.addFilter("goalSummary", summarizeGoals);
   eleventyConfig.addFilter("latest", (items, count = 1) => items.slice(0, count));
+  eleventyConfig.addFilter("poemsByYear", (items) => {
+    const years = new Map();
+    for (const item of items) {
+      const year = new Date(item.date).getUTCFullYear();
+      if (!years.has(year)) years.set(year, []);
+      years.get(year).push(item);
+    }
+    return [...years];
+  });
   eleventyConfig.addFilter("isoDate", (value) => new Date(value).toISOString().slice(0, 10));
   eleventyConfig.addFilter("readableDate", (value) =>
     new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(value)),

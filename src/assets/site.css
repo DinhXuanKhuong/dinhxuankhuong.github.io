@@ -1,10 +1,15 @@
+/* Hallmark · editorial · existing Eleventy site · polish · HCMUS portrait */
+/* Critique: supporting labels compete with the introduction and repeat across archives. */
 :root {
   --paper:#fcf9f8;
-  --white:#fff;
+  --white:#fffdfa;
   --ink:#1b1c1c;
   --navy:#0a253c;
   --slate:#4f6072;
-  --rule:#e4e2e1;
+  --rule:#ded9d4;
+  --secondary:#43474d;
+  --selection:#d2e4fa;
+  --complete:#2d694d;
   --tint:#f6f3f2;
   /* Editorial headings and poetry; sans-serif prose; monospace code. */
   --serif:'Lora',Georgia,'Times New Roman',serif;
@@ -18,6 +23,10 @@
 
 html {
   scroll-behavior:smooth;
+}
+
+html,body {
+  overflow-x:clip;
 }
 
 body {
@@ -44,17 +53,17 @@ a:focus-visible,summary:focus-visible {
 }
 
 ::selection {
-  background:#d2e4fa;
+  background:var(--selection);
   color:var(--navy);
 }
 
 .container {
-  width:min(100% - clamp(32px, 7vw, 64px), 936px);
+  width:min(100% - clamp(32px, 7vw, 80px), 1000px);
   margin-inline:auto;
 }
 
 .site-header {
-  min-height:104px;
+  min-height:88px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -93,8 +102,8 @@ a:focus-visible,summary:focus-visible {
 
 .site-header nav a {
   font-size:16px;
-  color:#43474d;
-  padding:6px 0;
+  color:var(--secondary);
+  padding:8px 0;
   border-bottom:2px solid transparent;
 }
 
@@ -105,7 +114,7 @@ a:focus-visible,summary:focus-visible {
 }
 
 main {
-  padding-block:52px 72px;
+  padding-block:48px 72px;
   min-height:calc(100vh - 245px);
 }
 
@@ -117,6 +126,10 @@ h1,h2,h3 {
   line-height:1.35;
   letter-spacing:-.02em;
   overflow-wrap:break-word;
+}
+
+h1,h2 {
+  text-wrap:balance;
 }
 
 h1 {
@@ -152,19 +165,33 @@ p:last-child {
 .lead {
   font-size:21px;
   line-height:1.6;
-  color:#43474d;
+  color:var(--secondary);
   max-width:680px;
 }
 
 .hero {
   display:grid;
-  grid-template-columns:minmax(0,1fr) 290px;
-  gap:52px;
-  padding:0 0 62px;
+  grid-template-columns:minmax(0, 1fr) minmax(0, clamp(200px, 28vw, 300px));
+  align-items:center;
+  gap:24px clamp(24px, 4vw, 56px);
+  padding-bottom:40px;
+}
+
+.hero h1 {
+  font-size:clamp(32px, 4.8vw, 56px);
+  min-width:0;
+  line-height:1.15;
+}
+
+.hero .lead {
+  max-width:100%;
+  font-size:clamp(19px, 1rem + .55vw, 23px);
+  line-height:1.5;
+  text-wrap:balance;
 }
 
 .bio {
-  margin-top:26px;
+  margin-top:16px;
 }
 
 .bio p {
@@ -173,8 +200,8 @@ p:last-child {
 
 .portrait {
   margin:0;
-  padding:6px;
-  background:var(--tint);
+  padding:8px;
+  background:var(--white);
   border:1px solid var(--rule);
   align-self:start;
 }
@@ -192,24 +219,36 @@ figcaption {
   text-align:center;
   color:var(--slate);
   font:13px/1.6 var(--body);
-  padding:9px 2px 3px;
+  padding:8px 4px 4px;
+}
+
+.hero-actions,.profile-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.hero-actions {
+  margin-top:24px;
 }
 
 .coordinates {
+  grid-column:1 / -1;
   border-top:1px solid var(--rule);
-  margin-top:28px;
-  padding-top:17px;
+  padding-top:16px;
   display:flex;
+  justify-content:space-between;
+  align-items:baseline;
   flex-wrap:wrap;
-  gap:10px 28px;
-  font:14px/1.7 var(--body);
+  gap:12px 24px;
+  font:15px/1.6 var(--body);
 }
 
-.meta-label {
-  color:var(--slate);
-  margin-right:12px;
-  font-size:13px;
-  font-weight:500;
+.profile-links {
+  margin:0;
+  padding:0;
+  list-style:none;
+  gap:8px 20px;
 }
 
 .split-section {
@@ -217,19 +256,19 @@ figcaption {
   grid-template-columns:290px minmax(0,1fr);
   gap:48px;
   border-top:1px solid var(--rule);
-  padding-block:34px;
+  padding-block:36px;
 }
 
 .section-note {
   font-size:15px;
   line-height:1.5;
-  color:#43474d;
+  color:var(--secondary);
   margin-top:10px;
   max-width:260px;
 }
 
 .section-body>p {
-  color:#43474d;
+  color:var(--secondary);
 }
 
 .section-body {
@@ -259,20 +298,24 @@ figcaption {
 
 .interests dd {
   margin:3px 0 0;
-  color:#43474d;
+  color:var(--secondary);
 }
 
 .paper-card {
-  padding:20px 22px;
+  padding:24px;
   background:var(--white);
   border:1px solid var(--rule);
   margin-bottom:20px;
   border-radius:2px;
 }
 
+.paper-card:focus-within {
+  border-color:var(--slate);
+}
+
 .paper-card p:not(.eyebrow) {
   font-size:16px;
-  color:#43474d;
+  color:var(--secondary);
   margin-top:10px;
   margin-bottom:14px;
 }
@@ -288,6 +331,58 @@ figcaption {
 
 .paper-card:last-child {
   margin-bottom:0;
+}
+
+.archive-list {
+  max-width:760px;
+  border-top:1px solid var(--rule);
+  padding-top:24px;
+}
+
+.archive-list + .split-section {
+  margin-top:28px;
+}
+
+.archive-year + .archive-year {
+  margin-top:32px;
+}
+
+.archive-year > h2 {
+  margin-bottom:12px;
+  font-variant-numeric:tabular-nums;
+}
+
+.listing-card h2,.listing-card h3 {
+  font-size:clamp(21px, 2.5vw, 25px);
+  text-wrap:pretty;
+}
+
+.listing-card :is(h2,h3) > a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  text-decoration:underline;
+  text-decoration-color:var(--rule);
+  text-decoration-thickness:1px;
+}
+
+.listing-card :is(h2,h3) > a:is(:hover,:focus-visible) {
+  text-decoration-color:currentColor;
+}
+
+.link-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.contact-section {
+  border-top:1px solid var(--rule);
+  padding-top:28px;
+}
+
+.contact-section .coordinates {
+  border-top:0;
 }
 
 .text-link {
@@ -312,7 +407,7 @@ figcaption {
 }
 
 .entry>p {
-  color:#43474d;
+  color:var(--secondary);
 }
 
 .page-intro {
@@ -334,18 +429,31 @@ figcaption {
 }
 
 .empty-state p {
-  color:#43474d;
+  color:var(--secondary);
 }
 
 .button {
   display:inline-block;
   border:1px solid var(--navy);
-  padding:9px 17px;
+  padding:12px 16px;
   font-size:15px;
   border-radius:2px;
 }
 
-.button:hover {
+.button:active {
+  box-shadow:inset 0 0 0 1px currentColor;
+}
+
+.button-primary {
+  background:var(--navy);
+  color:var(--white);
+}
+
+.button-primary:hover {
+  text-decoration:underline;
+}
+
+.button:not(.button-primary):hover {
   background:var(--navy);
   color:var(--paper);
   text-decoration:none;
@@ -428,7 +536,7 @@ footer {
   display:flex;
   justify-content:space-between;
   gap:25px;
-  color:#43474d;
+  color:var(--secondary);
   font-size:13px;
 }
 
@@ -452,7 +560,7 @@ footer small {
   top:-80px;
   padding:10px 15px;
   background:var(--navy);
-  color:white;
+  color:var(--white);
   z-index:10;
 }
 
@@ -469,14 +577,6 @@ footer small {
   }
   .site-header nav {
     gap:22px;
-  }
-  .hero {
-    grid-template-columns:minmax(0,1fr) 240px;
-    gap:30px;
-  }
-  .coordinates {
-    flex-wrap:wrap;
-    gap:10px 28px;
   }
   h1 {
     font-size:40px;
@@ -496,6 +596,19 @@ footer small {
   }
   .section-note {
     max-width:55ch;
+  }
+}
+
+@media(max-width:720px) {
+  .hero {
+    grid-template-columns:minmax(0,1fr);
+    padding-bottom:32px;
+  }
+  .portrait {
+    width:min(100%, 360px);
+  }
+  .coordinates {
+    gap:12px 20px;
   }
 }
 
@@ -525,12 +638,6 @@ footer small {
   main {
     padding-block:34px 48px;
   }
-  .hero {
-    display:flex;
-    flex-direction:column;
-    gap:28px;
-    padding-bottom:36px;
-  }
   h1 {
     font-size:34px;
   }
@@ -540,21 +647,11 @@ footer small {
   .desktop-break {
     display:none;
   }
-  .bio {
-    margin-top:22px;
-  }
-  .portrait {
-    width:min(100%, 360px);
-  }
-  .coordinates {
-    font-size:14px;
-    gap:25px;
-  }
   .entry h3 {
     font-size:26px;
   }
   .paper-card {
-    padding:18px;
+    padding:20px;
   }
   .page-intro {
     padding-bottom:30px;
@@ -584,10 +681,6 @@ footer small {
   html {
     scroll-behavior:auto;
   }
-}
-
-.contact-email {
-  flex-basis:100%;
 }
 
 .contact-email a {
@@ -640,6 +733,32 @@ footer small {
   background:var(--tint);
   overflow-x:auto;
   font:13px/1.7 var(--mono);
+}
+
+.reading-flow {
+  padding:12px 24px 12px 40px;
+  background:var(--tint);
+  overflow-wrap:anywhere;
+}
+
+.scroll-hint {
+  display:block;
+  margin-top:20px;
+  color:var(--slate);
+  font:14px/1.5 var(--body);
+}
+
+.scroll-hint[hidden] {
+  display:none;
+}
+
+.scroll-hint + :is(pre,table,.katex-display) {
+  margin-top:6px;
+}
+
+.reading [data-scroll-region]:focus-visible {
+  outline:2px solid var(--navy);
+  outline-offset:2px;
 }
 
 .reading :not(pre) > code {
@@ -726,6 +845,7 @@ footer small {
 
 .goal-legend {
   display:flex;
+  justify-content:flex-start;
   flex-wrap:wrap;
   gap:8px 24px;
   margin:22px 0;
@@ -762,7 +882,7 @@ footer small {
 }
 
 .life-goal--complete .life-goal-symbol {
-  color:#2d694d;
+  color:var(--complete);
 }
 
 .life-goal-content {

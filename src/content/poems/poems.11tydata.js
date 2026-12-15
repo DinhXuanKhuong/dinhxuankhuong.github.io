@@ -1,6 +1,7 @@
 export default {
   layout: "layouts/entry.njk",
   kind: "poems",
+  language: "vi",
   navKey: "poems",
   archiveUrl: "/poems.html",
   archiveLabel: "Back to poems",

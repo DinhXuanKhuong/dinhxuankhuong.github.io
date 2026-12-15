@@ -16,7 +16,7 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   {% include "partials/header.njk" %}
-  <main id="content" class="container">
+  <main id="content" class="container" tabindex="-1">
     {{ content | safe }}
   </main>
   {% include "partials/footer.njk" %}
